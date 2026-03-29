@@ -1,0 +1,31 @@
+[project]
+name = "pamietnik"
+version = "0.1.0"
+description = "Transcribe handwritten Polish diary pages from scanned images"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "anthropic>=0.86.0",
+    "click>=8.3.1",
+    "google-genai>=1.69.0",
+"pillow>=12.1.1",
+    "python-dotenv>=1.2.2",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.0.2",
+]
+
+[project.scripts]
+pamietnik = "pamietnik.cli:main"
+
+[tool.uv]
+package = true
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/pamietnik"]
